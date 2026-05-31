@@ -132,4 +132,9 @@
     .works-main .works-container {
         margin-top: 6vw;
     }
+
+    .works-container {
+        overflow-y: auto;
+        overflow:visible;
+    }
 }
