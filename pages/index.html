@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,17 +9,53 @@
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap');
+
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 0;
+        }
+
+        .lang-btn {
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.6);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .lang-btn.active {
+            background: rgba(255,255,255,0.25);
+            color: #fff;
+        }
+
+        /* Plaatsing in de desktop nav */
+        .desktop-nav .lang-toggle-wrapper {
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+        }
+
+        /* Plaatsing in de mobile nav */
+        .mobile-nav .lang-toggle-wrapper {
+            padding: 8px 0;
+        }
     </style>
 </head>
 
 <body class="index">
-    <!-- <div class="mobile-notice">
-        🚧 This website is still in progress — for the best experience, view it on a laptop.
-    </div> -->
 
     <div class="loader">
         <div>
-            <!-- <h1>kelly®</h1> -->
             <span>k</span>
             <span>e</span>
             <span>l</span>
@@ -32,7 +68,6 @@
     <div class="stars-container" id="stars"></div>
 
     <header>
-        <!-- Logo + hamburger knop (altijd zichtbaar op mobile, logo verborgen op desktop) -->
         <div class="header-top">
             <a href="index.html">
                 <img class="logo" src="../images/logo.png" alt="logo">
@@ -44,7 +79,7 @@
             </button>
         </div>
 
-        <!-- Mobile nav: slide-up menu -->
+        <!-- Mobile nav -->
         <nav class="mobile-nav" aria-hidden="true">
             <ul>
                 <li class="liAppear"><a href="index-wo-loader.html">Home</a></li>
@@ -62,10 +97,17 @@
                         <img src="../images/linkedin.png" alt="LinkedIn icon">
                     </a>
                 </li>
+                <!-- Taal toggle in mobile nav -->
+                <li class="liAppear lang-toggle-wrapper">
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" data-lang="nl" onclick="switchLang('nl')">NL</button>
+                        <button class="lang-btn" data-lang="en" onclick="switchLang('en')">EN</button>
+                    </div>
+                </li>
             </ul>
         </nav>
 
-        <!-- Desktop nav: bubbel nav -->
+        <!-- Desktop nav -->
         <nav class="desktop-nav">
             <ul>
                 <li><a href="index-wo-loader.html"><img src="../images/nav-home.svg" alt="Home"></a></li>
@@ -78,6 +120,13 @@
                     <a href="http://www.linkedin.com/in/kelly-kha" target="_blank" rel="noopener noreferrer">
                         <img src="../images/nav-linkedin.png" alt="LinkedIn icon">
                     </a>
+                </li>
+                <!-- Taal toggle in desktop nav -->
+                <li class="lang-toggle-wrapper">
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" data-lang="nl" onclick="switchLang('nl')">NL</button>
+                        <button class="lang-btn" data-lang="en" onclick="switchLang('en')">EN</button>
+                    </div>
                 </li>
             </ul>
         </nav>
@@ -100,135 +149,108 @@
         </div>
     </main>
 
+    <!-- Popover: About me -->
     <div id="popover-about" popover>
         <div class="popover-about-container">
-            <!-- <button popovertarget="popover-about" popovertargetaction="hide" class="popover-close">✕</button> -->
-            
             <section class="about-me-container">
                 <div class="about-me-info">
                     <div class="title">
-                        <h2>About me —</h2>
+                        <h2 data-nl="Over mij —" data-en="About me —">Over mij —</h2>
                         <button popovertarget="popover-1" popovertargetaction="hide" class="popover-close">✕</button>
                     </div>
                     <img src="../images/kelly.png" alt="">
                     <div class="about-me-info-text">
-                        <p>
-                            Hi! My name is Kelly and i'm currently a <strong>3rd year communication and multimedia design student</strong>  at the Amsterdam University of Applied Sciences (HvA) and I completed my first year of study Cum Laude.
+                        <p data-nl="Hoi! Mijn naam is Kelly en ik ben momenteel een <strong>derdejaars student Communication and Multimedia Design</strong> aan de Hogeschool van Amsterdam (HvA) en ik heb mijn eerste jaar Cum Laude afgerond."
+                           data-en="Hi! My name is Kelly and I'm currently a <strong>3rd year Communication and Multimedia Design student</strong> at the Amsterdam University of Applied Sciences (HvA) and I completed my first year Cum Laude.">
+                            Hoi! Mijn naam is Kelly en ik ben momenteel een <strong>derdejaars student Communication and Multimedia Design</strong> aan de Hogeschool van Amsterdam (HvA) en ik heb mijn eerste jaar Cum Laude afgerond.
                         </p>
 
-            
-                        <p>
-                            So far I have learned quite a lot and worked on a ton of projects from designing prototypes in <strong>Figma to programming website</strong>. Currently with a strong interest in <strong>UX design and front-end development</strong>.
+                        <p data-nl="Tot nu toe heb ik veel geleerd en gewerkt aan tal van projecten, van het ontwerpen van prototypes in <strong>Figma tot het programmeren van websites</strong>. Momenteel met een sterke interesse in <strong>UX design en front-end development</strong>."
+                           data-en="So far I have learned quite a lot and worked on a ton of projects from designing prototypes in <strong>Figma to programming websites</strong>. Currently with a strong interest in <strong>UX design and front-end development</strong>.">
+                            Tot nu toe heb ik veel geleerd en gewerkt aan tal van projecten, van het ontwerpen van prototypes in <strong>Figma tot het programmeren van websites</strong>. Momenteel met een sterke interesse in <strong>UX design en front-end development</strong>.
                         </p>
-            
-                        <p>
-                            I'm a pretty easy going person who is able to work individually and in teams. <strong>I'm always ready for new opportunities to improve myself and for new abilties!</strong>
+
+                        <p data-nl="Ik ben een vrij easygoing persoon die zowel zelfstandig als in teams kan werken. <strong>Ik sta altijd open voor nieuwe kansen om mezelf te verbeteren en nieuwe vaardigheden op te doen!</strong>"
+                           data-en="I'm a pretty easy going person who is able to work individually and in teams. <strong>I'm always ready for new opportunities to improve myself and for new abilities!</strong>">
+                            Ik ben een vrij easygoing persoon die zowel zelfstandig als in teams kan werken. <strong>Ik sta altijd open voor nieuwe kansen om mezelf te verbeteren en nieuwe vaardigheden op te doen!</strong>
                         </p>
-            
-                        <p>
-                            Usually I can be a bit introverted, but I have tried to push myself <strong>out of my own comfort zone</strong> by teaching adobe classes to CMD first year students in my second year and I even gave CMD info sessions to high school students to introduce them to the programme; I'm always seeking for fresh experiences.
+
+                        <p data-nl="Ik ben van nature wat introvert, maar ik heb mezelf gepusht <strong>uit mijn comfortzone te stappen</strong> door Adobe-lessen te geven aan eerstejaars CMD-studenten in mijn tweede jaar en zelfs CMD-voorlichtingssessies te geven aan middelbare scholieren. Ik zoek altijd naar nieuwe ervaringen."
+                           data-en="Usually I can be a bit introverted, but I have tried to push myself <strong>out of my own comfort zone</strong> by teaching Adobe classes to CMD first year students in my second year and I even gave CMD info sessions to high school students to introduce them to the programme; I'm always seeking for fresh experiences.">
+                            Ik ben van nature wat introvert, maar ik heb mezelf gepusht <strong>uit mijn comfortzone te stappen</strong> door Adobe-lessen te geven aan eerstejaars CMD-studenten in mijn tweede jaar en zelfs CMD-voorlichtingssessies te geven aan middelbare scholieren. Ik zoek altijd naar nieuwe ervaringen.
                         </p>
                     </div>
-                    <button class="button-v1"><a href=https://www.linkedin.com/in/kelly-kha/"">Connect with me!</a></button>
+                    <button class="button-v1">
+                        <a href="https://www.linkedin.com/in/kelly-kha/"
+                           data-nl="Verbind met mij!"
+                           data-en="Connect with me!">Verbind met mij!</a>
+                    </button>
                 </div>
             </section>
         </div>
     </div>
 
+    <!-- Popover: Education -->
     <div id="popover-2" popover>
         <div class="popover-about-container">
-            
             <section class="skills-and-education"> 
                 <div class="title">
-                    <h2>My education —</h2>
+                    <h2 data-nl="Mijn opleiding —" data-en="My education —">Mijn opleiding —</h2>
                     <button popovertarget="popover-2" popovertargetaction="hide" class="popover-close">✕</button>
                 </div>
 
                 <div class="skills-and-education-info">
                     <div class="education-block">
-                        <h3>Education</h3>
+                        <h3 data-nl="Opleiding" data-en="Education">Opleiding</h3>
                         <p>
-                            <strong>September 2023 - Present</strong><br>
-                            <em>Amsterdam University of Applied Sciences (HvA)</em><br>
-                            Communication and multimedia design
+                            <strong>September 2023 - heden</strong><br>
+                            <em>Hogeschool van Amsterdam (HvA)</em><br>
+                            <span data-nl="Communication and Multimedia Design" data-en="Communication and Multimedia Design">Communication and Multimedia Design</span>
                         </p>
-
                         <img src="../images/education.png" alt="">
                     </div>
-
-                    <!-- <div class="experience-block">
-                        <h3>Experience</h3>
-                        <div class="experience-info">
-                            <div>
-                                <p>
-                                    <strong>April 2025 - August 2025</strong><br>
-                                    <em>Ecocharting, Utrecht</em><br>
-                                    UX/UI Intern → Part-time position (summer)
-                                </p>
-                            </div>
-                            <div>
-                                <p><strong>Extracurricular Activities</strong></p>
-                                <ul>
-                                    <li>Delivered CMD info sessions to high school students</li>
-                                    <li>Taught Adobe classes to first-year CMD students</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skills-block">
-                        <h3>Soft skills</h3>
-                        <ul>
-                            <li>Time management</li>
-                            <li>Team player</li>
-                            <li>Goal oriented</li>
-                            <li>Fast learner</li>
-                        </ul>
-                    </div> -->
                 </div>
             </section>
         </div>
     </div>
 
+    <!-- Popover: Skills -->
     <div id="popover-3" popover>
         <div class="popover-about-container">
-            <!-- <button popovertarget="popover-3" popovertargetaction="hide" class="popover-close">✕</button> -->
-            
             <section class="skills-and-education"> 
                 <div class="title">
-                    <h2>My skills —</h2>
+                    <h2 data-nl="Mijn vaardigheden —" data-en="My skills —">Mijn vaardigheden —</h2>
                     <button popovertarget="popover-3" popovertargetaction="hide" class="popover-close">✕</button>
                 </div>
 
                 <div class="skills-and-education-info">
-
                     <div class="experience-block">
-                        <h3>Experience</h3>
+                        <h3 data-nl="Ervaring" data-en="Experience">Ervaring</h3>
                         <div class="experience-info">
                             <div>
                                 <p>
-                                    <strong>April 2025 - August 2025</strong><br>
+                                    <strong>April 2025 - Augustus 2025</strong><br>
                                     <em>Ecocharting, Utrecht</em><br>
-                                    UX/UI Intern → Part-time position (summer)
+                                    <span data-nl="UX/UI Stage → Parttime (zomer)" data-en="UX/UI Intern → Part-time position (summer)">UX/UI Stage → Parttime (zomer)</span>
                                 </p>
                             </div>
                             <div>
-                                <p><strong>Extracurricular Activities</strong></p>
+                                <p><strong data-nl="Buitenschoolse activiteiten" data-en="Extracurricular Activities">Buitenschoolse activiteiten</strong></p>
                                 <ul>
-                                    <li>Delivered CMD info sessions to high school students</li>
-                                    <li>Taught Adobe classes to first-year CMD students</li>
+                                    <li data-nl="CMD-voorlichtingssessies gegeven aan middelbare scholieren" data-en="Delivered CMD info sessions to high school students">CMD-voorlichtingssessies gegeven aan middelbare scholieren</li>
+                                    <li data-nl="Adobe-lessen gegeven aan eerstejaars CMD-studenten" data-en="Taught Adobe classes to first-year CMD students">Adobe-lessen gegeven aan eerstejaars CMD-studenten</li>
                                 </ul>
                             </div>
                         </div>
                     </div>
 
                     <div class="skills-block">
-                        <h3>Soft skills</h3>
+                        <h3 data-nl="Soft skills" data-en="Soft skills">Soft skills</h3>
                         <ul>
-                            <li>Time management</li>
-                            <li>Team player</li>
-                            <li>Goal oriented</li>
-                            <li>Fast learner</li>
+                            <li data-nl="Timemanagement" data-en="Time management">Timemanagement</li>
+                            <li data-nl="Teamspeler" data-en="Team player">Teamspeler</li>
+                            <li data-nl="Doelgericht" data-en="Goal oriented">Doelgericht</li>
+                            <li data-nl="Snelle leerder" data-en="Fast learner">Snelle leerder</li>
                         </ul>
                     </div>
                 </div>
@@ -236,61 +258,71 @@
         </div>
     </div>
 
+    <!-- Popover: Outside of design -->
     <div id="popover-4" popover>
         <div class="popover-about-container">
-            <!-- <button popovertarget="popover-4" popovertargetaction="hide" class="popover-close">✕</button> -->
-
             <section class="outside-of-design">
                 <div class="title">
-                    <h2>Outside of design —</h2>
+                    <h2 data-nl="Buiten het ontwerpen —" data-en="Outside of design —">Buiten het ontwerpen —</h2>
                     <button popovertarget="popover-4" popovertargetaction="hide" class="popover-close">✕</button>
                 </div>
                 <img src="../images/hobby.png" alt="">
-
                 <div>
-                    <p>
-                        In my free time you'll probably find me somewhere in a cafe or any other cozy space drawing, reading, watching a movie, trying out new food spots or with friends.
+                    <p data-nl="In mijn vrije tijd vind je me waarschijnlijk ergens in een café of een andere gezellige plek aan het tekenen, lezen, films kijken, nieuwe eetplekken uitproberen of met vrienden."
+                       data-en="In my free time you'll probably find me somewhere in a cafe or any other cozy space drawing, reading, watching a movie, trying out new food spots or with friends.">
+                        In mijn vrije tijd vind je me waarschijnlijk ergens in een café of een andere gezellige plek aan het tekenen, lezen, films kijken, nieuwe eetplekken uitproberen of met vrienden.
                     </p>
                 </div>
             </section>
         </div>
     </div>
 
+    <!-- Popover: Old portfolio -->
     <div id="popover-5" popover>
         <div class="popover-about-container">
-            <!-- <button popovertarget="popover-5" popovertargetaction="hide" class="popover-close">✕</button> -->
-
             <section class="old-portfolio">
                 <div class="title">
-                    <h2>My old portfolio —</h2>
+                    <h2 data-nl="Mijn oude portfolio —" data-en="My old portfolio —">Mijn oude portfolio —</h2>
                     <button popovertarget="popover-5" popovertargetaction="hide" class="popover-close">✕</button>
                 </div>
-                <p>See my previous portfolio</p>
+                <p data-nl="Bekijk mijn vorige portfolio" data-en="See my previous portfolio">Bekijk mijn vorige portfolio</p>
                 <img src="../images/kel.png" alt="">
-                <button class="button-v1"><a href="https://kellyk15.github.io/portfolio-2026/" target="_blank" rel="noopener noreferrer">View my old portfolio
-                </a></button>
-                
+                <button class="button-v1">
+                    <a href="https://kellyk15.github.io/portfolio-2026/" target="_blank" rel="noopener noreferrer"
+                       data-nl="Bekijk mijn oude portfolio"
+                       data-en="View my old portfolio">Bekijk mijn oude portfolio</a>
+                </button>
             </section>
         </div>
     </div>
-    <!-- <div id="popover-3" popover>Inhoud 3</div> -->
-    <!-- <div id="popover-4" popover>Inhoud 4</div> -->
-    <!-- <div id="popover-5" popover>Inhoud 5</div> -->
-
 
     <script src="../scripts/script.js"></script>
-    <!-- <script>
-        const menuBtn = document.querySelector('.menu-btn');
-        const mobileNav = document.querySelector('.mobile-nav');
-        const logo = document.querySelector('.logo');
 
-        menuBtn.addEventListener('click', () => {
-            const isOpen = mobileNav.classList.toggle('toonmenu');
-            menuBtn.classList.toggle('is-open', isOpen);
-            logo.classList.toggle('is-visible', isOpen);
-            menuBtn.setAttribute('aria-expanded', isOpen);
-            mobileNav.setAttribute('aria-hidden', !isOpen);
-        });
-    </script> -->
+    <script>
+        function switchLang(lang) {
+            // Alle toggle-knoppen bijwerken (desktop + mobile)
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            // html lang-attribuut bijwerken
+            document.documentElement.lang = lang;
+
+            // Alle vertaalbare elementen bijwerken
+            document.querySelectorAll('[data-nl]').forEach(el => {
+                const text = el.dataset[lang];
+                if (!text) return;
+                // innerHTML gebruiken zodat <strong> tags behouden blijven
+                el.innerHTML = text;
+            });
+
+            // Voorkeur opslaan
+            localStorage.setItem('lang', lang);
+        }
+
+        // Herstel voorkeur bij laden (standaard: NL)
+        const savedLang = localStorage.getItem('lang') || 'nl';
+        switchLang(savedLang);
+    </script>
 </body>
 </html>
